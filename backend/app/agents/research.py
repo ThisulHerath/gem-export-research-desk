@@ -1,6 +1,7 @@
 from ..graph.state import ResearchState
 from ..tools.knowledge_search import search_knowledge_base
 
+
 def research_agent(state: ResearchState) -> dict:
     findings = []
 
