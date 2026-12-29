@@ -32,7 +32,8 @@ def build_workflow():
     )
 
     workflow.add_edge("research", "writer")
-    workflow.add_edge("writer", END)
+    workflow.add_edge("writer", "judge")
+    workflow.add_edge("judge", END)
 
     return workflow.compile()
 
