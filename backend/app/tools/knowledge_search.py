@@ -32,9 +32,12 @@ def search_knowledge_base(query: str) -> list[dict[str, str]]:
     if not query:
         return []
 
+    # Match the planned topic before the original question.
+    task_focus = query.split(" relevant to:", 1)[0]
+
     return [
         item
         for item in KNOWLEDGE_BASE
-        if item["topic"] in query
-        or (item["topic"] == "licensing" and "licence" in query)
+        if item["topic"] in task_focus
+        or (item["topic"] == "licensing" and "licence" in task_focus)
     ]
