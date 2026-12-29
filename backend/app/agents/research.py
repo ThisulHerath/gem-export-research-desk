@@ -1,18 +1,21 @@
-from ..graph.state import ResearchState
+from typing import TypedDict
+
 from ..tools.knowledge_search import search_knowledge_base
 
 
-def research_agent(state: ResearchState) -> dict:
-    findings = []
+class ResearchWorkerState(TypedDict):
+    task: str
 
-    for task in state.get("tasks", []):
-        results = search_knowledge_base(task)
 
-        for result in results:
-            findings.append(
-                f"Task: {task}\n"
-                f"Finding: {result['text']}\n"
-                f"Source: {result['source']}"
-            )
+def research_agent(state: ResearchWorkerState) -> dict:
+    task = state["task"]
+    results = search_knowledge_base(task)
+
+    findings = [
+        f"Task: {task}\n"
+        f"Finding: {result['text']}\n"
+        f"Source: {result['source']}"
+        for result in results
+    ]
 
     return {"findings": findings}
