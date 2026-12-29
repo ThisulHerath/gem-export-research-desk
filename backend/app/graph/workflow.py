@@ -5,6 +5,7 @@ from .state import ResearchState
 from ..agents.planner import planner_agent
 from ..agents.research import research_agent
 from ..agents.writer import writer_agent
+from ..agents.judge import judge_agent
 
 
 def dispatch_research(state: ResearchState) -> list[Send]:
