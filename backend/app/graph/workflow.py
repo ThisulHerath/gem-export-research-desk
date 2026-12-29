@@ -51,3 +51,5 @@ if __name__ == "__main__":
     result = research_workflow.invoke(initial_state)
 
     print(result["report"])
+    print("\nApproved:", result["approved"])
+    print("Review:", result["review_feedback"])
