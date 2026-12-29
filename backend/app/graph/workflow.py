@@ -1,21 +1,36 @@
 from langgraph.graph import StateGraph, START, END
+from langgraph.types import Send
 
 from .state import ResearchState
 from ..agents.planner import planner_agent
 from ..agents.research import research_agent
+from ..agents.writer import writer_agent
+
+
+def dispatch_research(state: ResearchState) -> list[Send]:
+    return [
+        Send("research", {"task": task})
+        for task in state.get("tasks", [])
+    ]
 
 
 def build_workflow():
     workflow = StateGraph(ResearchState)
 
-    # Register the agents
     workflow.add_node("planner", planner_agent)
     workflow.add_node("research", research_agent)
+    workflow.add_node("writer", writer_agent)
 
-    # Connect the workflow
     workflow.add_edge(START, "planner")
-    workflow.add_edge("planner", "research")
-    workflow.add_edge("research", END)
+
+    workflow.add_conditional_edges(
+        "planner",
+        dispatch_research,
+        ["research"],
+    )
+
+    workflow.add_edge("research", "writer")
+    workflow.add_edge("writer", END)
 
     return workflow.compile()
 
@@ -32,13 +47,4 @@ if __name__ == "__main__":
 
     result = research_workflow.invoke(initial_state)
 
-    print("Question:", result["question"])
-
-    print("\nResearch tasks:")
-    for number, task in enumerate(result["tasks"], start=1):
-        print(f"{number}. {task}")
-
-    print("\nResearch findings:")
-    for number, finding in enumerate(result.get("findings", []), start=1):
-        print(f"\n--- Finding {number} ---")
-        print(finding)
+    print(result["report"])
