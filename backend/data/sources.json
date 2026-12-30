@@ -1,9 +1,24 @@
-[
-  {
+
+{
     "id": "ngja_compliance",
     "topic": "compliance",
     "title": "NGJA Gem Dealer Compliance Guideline",
     "file": "ngja_compliance.pdf",
-    "source": "https://ngja.gov.lk/wp-content/uploads/2024/06/Detailed-AML-CFT-CPF-guideline-for-the-gem-and-jewellery-dealers.pdf"
-  }
-]
+ "source": "https://ngja.gov.lk/wp-content/uploads/2024/06/Detailed-AML-CFT-CPF-guideline-for-the-gem-and-jewellery-dealers.pdf"
+}
+
+{
+  "id": "ngja_licensing",
+  "topic": "licensing",
+  "title": "NGJA Gem Dealer License Process",
+  "type": "html",
+  "source": "https://ngja.gov.lk/business_services/gem-dealer-licence-process/"
+}
+
+{
+  "id": "ngja_export",
+  "topic": "export",
+  "title": "NGJA Gem and Jewellery Export Process",
+  "type": "html",
+  "source": "https://ngja.gov.lk/business_services/export-services-procedure/"
+}
