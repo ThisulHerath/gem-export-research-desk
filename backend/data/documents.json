@@ -1,0 +1,30 @@
+[
+  {
+    "id": "industry_001",
+    "topic": "industry",
+    "title": "Sri Lankan Gem Industry Overview",
+    "text": "Sri Lanka's gem industry includes mining, cutting, polishing, trading and jewellery manufacturing.",
+    "source": "Demonstration industry note"
+  },
+  {
+    "id": "licensing_001",
+    "topic": "licensing",
+    "title": "Gem Dealer Licensing Research",
+    "text": "Research the National Gem and Jewellery Authority for current dealer licensing requirements.",
+    "source": "Demonstration licensing note"
+  },
+  {
+    "id": "export_001",
+    "topic": "export",
+    "title": "Gem Export Research",
+    "text": "Consult the National Gem and Jewellery Authority and Sri Lanka Customs for documented export procedures.",
+    "source": "Demonstration export note"
+  },
+  {
+    "id": "compliance_001",
+    "topic": "compliance",
+    "title": "Gem Dealer Compliance Research",
+    "text": "Consult the applicable official guidance for customer due diligence and record keeping obligations.",
+    "source": "Demonstration compliance note"
+  }
+]
