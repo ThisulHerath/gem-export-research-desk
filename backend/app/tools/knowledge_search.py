@@ -1,43 +1,30 @@
-KNOWLEDGE_BASE = [
-    {
-        "topic": "industry",
-        "text": "Sri Lanka's gem sector includes mining, cutting, "
-                "polishing, dealing and jewellery manufacturing.",
-        "source": "Demo industry note",
-    },
-    {
-        "topic": "licensing",
-        "text": "Research the National Gem and Jewellery Authority "
-                "for dealer licensing requirements.",
-        "source": "Demo licensing note",
-    },
-    {
-        "topic": "export",
-        "text": "Research NGJA and Sri Lanka Customs for the "
-                "documented gem export procedure.",
-        "source": "Demo export note",
-    },
-    {
-        "topic": "compliance",
-        "text": "Consult the applicable NGJA guidance for customer "
-                "due diligence and record keeping obligations.",
-        "source": "Demo compliance note",
-    },
-]
+import json
+from pathlib import Path
+
+
+DOCUMENTS_FILE = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "documents.json"
+)
+
+
+def load_documents() -> list[dict[str, str]]:
+    return json.loads(
+        DOCUMENTS_FILE.read_text(encoding="utf-8")
+    )
 
 
 def search_knowledge_base(query: str) -> list[dict[str, str]]:
-    query = query.lower().strip()
+    task_focus = query.lower().strip().split(" relevant to:", 1)[0]
 
-    if not query:
-        return []
-
-    # Match the planned topic before the original question.
-    task_focus = query.split(" relevant to:", 1)[0]
+    documents = load_documents()
 
     return [
-        item
-        for item in KNOWLEDGE_BASE
-        if item["topic"] in task_focus
-        or (item["topic"] == "licensing" and "licence" in task_focus)
+        {
+            "text": document["text"],
+            "source": document["source"],
+        }
+        for document in documents
+        if document["topic"] in task_focus
     ]
