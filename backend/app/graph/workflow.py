@@ -4,7 +4,7 @@ from langgraph.types import Send
 from .state import ResearchState
 from ..agents.planner import planner_agent
 from ..agents.research import research_agent
-from ..agents.writer import writer_agent
+from ..agents.writer import writer_agent, revise_report
 from ..agents.judge import judge_agent
 
 
@@ -19,17 +19,17 @@ def dispatch_research(state: ResearchState) -> list[Send]:
 
 
 def route_review(state: ResearchState) -> str:
-    if state.get("approved", False):
-        return "finish"
+    action = state.get("review_action")
 
-    if state.get("revision_count", 0) >= MAX_REVISIONS:
-        return "finish"
+    if action == "revise":
+        if state.get("revision_count", 0) < MAX_REVISIONS:
+            return "revise"
 
-    return "revise"
+    return "finish"
 
 
-def revise_report(state: ResearchState) -> dict:
-    update = writer_agent(state)
+def revise_with_count(state: ResearchState) -> dict:
+    update = revise_report(state)
 
     return {
         **update,
@@ -44,7 +44,7 @@ def build_workflow():
     workflow.add_node("research", research_agent)
     workflow.add_node("writer", writer_agent)
     workflow.add_node("judge", judge_agent)
-    workflow.add_node("revise", revise_report)
+    workflow.add_node("revise", revise_with_count)
 
     workflow.add_edge(START, "planner")
 
@@ -61,8 +61,8 @@ def build_workflow():
         "judge",
         route_review,
         {
-            "finish": END,
             "revise": "revise",
+            "finish": END,
         },
     )
 
@@ -85,5 +85,6 @@ if __name__ == "__main__":
 
     print(result.get("report", ""))
     print("\nApproved:", result.get("approved", False))
+    print("Action:", result.get("review_action"))
     print("Review:", result.get("review_feedback", ""))
     print("Revisions:", result.get("revision_count", 0))
