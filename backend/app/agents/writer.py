@@ -26,3 +26,17 @@ def writer_agent(state: ResearchState) -> dict:
     )
 
     return {"report": "\n\n".join(sections)}
+
+
+def revise_report(state: ResearchState) -> dict:
+    report = state.get("report", "")
+    missing = state.get("missing_report_findings", [])
+
+    if not report.strip():
+        return writer_agent(state)
+
+    if missing:
+        report += "\n\n## Additional Findings\n\n"
+        report += "\n\n".join(missing)
+
+    return {"report": report}
