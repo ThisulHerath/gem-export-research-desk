@@ -19,5 +19,33 @@
     "title": "NGJA Gem and Jewellery Export Process",
     "type": "html",
     "source": "https://ngja.gov.lk/business_services/export-services-procedure/"
-  }
+  },
+  {
+  "id": "edb_industry",
+  "topic": "industry",
+  "title": "EDB Sri Lanka Gem and Jewellery Industry Capability",
+  "type": "html",
+  "source": "https://www.srilankabusiness.com/gem-diamond-and-jewellery/about-sri-lanka-gems/industry-capability.html"
+},
+{
+  "id": "edb_export",
+  "topic": "export",
+  "title": "EDB Gem and Jewellery Export Procedures",
+  "type": "html",
+  "source": "https://www.srilankabusiness.com/gem-diamond-and-jewellery/exporter-information/gem-export-procedure-sri-lanka.html"
+},
+{
+  "id": "customs_gem_unit",
+  "topic": "export",
+  "title": "Sri Lanka Customs Gem Unit",
+  "type": "html",
+  "source": "https://www.customs.gov.lk/about-us/directorates-and-divisions/specialized-services-directorate/gem-unit/"
+},
+{
+  "id": "fiu_gem_jewellery",
+  "topic": "compliance",
+  "title": "FIU Sri Lanka Gem and Jewellery Guidance",
+  "type": "html",
+  "source": "https://fiusrilanka.gov.lk/gem_and_jewellery/"
+}
 ]
