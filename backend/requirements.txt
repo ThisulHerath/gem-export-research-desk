@@ -5,3 +5,5 @@ pydantic
 openai
 python-dotenv
 pypdf
+requests
+beautifulsoup4
