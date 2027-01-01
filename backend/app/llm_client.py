@@ -21,6 +21,8 @@ def get_llm_client() -> OpenAI:
     return OpenAI(
         base_url=base_url,
         api_key=api_key,
+        timeout=30.0,
+        max_retries=1,
     )
 
 
