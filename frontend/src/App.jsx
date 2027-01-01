@@ -1,122 +1,113 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const examples = [
+  "How can a Sri Lankan gem dealer export sapphires?",
+  "What documents are needed for a gem dealer licence?",
+  "What record keeping guidance applies to gem dealers?",
+];
+
+export default function App() {
+  const [question, setQuestion] = useState("");
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function runResearch(event) {
+    event.preventDefault();
+    if (!question.trim() || loading) return;
+
+    setLoading(true);
+    setError("");
+    setResult(null);
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/research", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question.trim() }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Research failed. Check the backend terminal.");
+      }
+
+      setResult(await response.json());
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="workspace">
+      <header className="topbar">
+        <div className="brand">
+          <span className="mark">G</span>
+          <div>
+            <strong>Gem Export Research Desk</strong>
+            <small>Research workspace</small>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+        <span className="badge">Sri Lanka</span>
+      </header>
+
+      <section className="intro">
+        <p className="eyebrow">MULTI-AGENT RESEARCH</p>
+        <h1>Research with evidence.</h1>
+        <p>Explore gem licensing, export procedures and compliance guidance.</p>
+      </section>
+
+      <form className="composer" onSubmit={runResearch}>
+        <label htmlFor="question">Research question</label>
+        <textarea
+          id="question"
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          placeholder="Ask about Sri Lankan gem exports..."
+          maxLength={2000}
+          rows={4}
+        />
+        <button disabled={loading || !question.trim()}>
+          {loading ? "Researching…" : "Generate report →"}
         </button>
+      </form>
+
+      <section className="examples">
+        <p>Try a question</p>
+        {examples.map((example) => (
+          <button key={example} onClick={() => setQuestion(example)} disabled={loading}>
+            {example}
+          </button>
+        ))}
       </section>
 
-      <div className="ticks"></div>
+      {error && <p role="alert" className="error">{error}</p>}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {loading && (
+        <p role="status" className="status">
+          Planning, retrieving evidence and reviewing your report…
+        </p>
+      )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {result && (
+        <section className="report">
+          <div className="reportHeader">
+            <h2>Research report</h2>
+            <span className={result.approved ? "approved" : "pending"}>
+              {result.approved ? "Review passed" : "Review needs attention"}
+            </span>
+          </div>
+          <p className="review">
+            {result.review_feedback} · Revisions {result.revisions}
+          </p>
+          <article>
+            <ReactMarkdown>{result.report}</ReactMarkdown>
+          </article>
+        </section>
+      )}
+    </main>
+  );
 }
-
-export default App
